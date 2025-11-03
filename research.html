@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aivora AI UK – Research Hub</title>
+  <meta name="description" content="Aivora AI UK – Research Hub for open‑access medical & AI research summaries (GDPR‑aligned)." />
+  <meta property="og:title" content="Aivora AI UK – Research Hub" />
+  <meta property="og:description" content="Curated open‑access research digests for oncology, genomics & AI." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://aivoraai-uk.github.io/Aivora-AI-Official/assets/og-aivora-gold.jpg" />
+  <meta name="theme-color" content="#0b0c10" />
+  <style>
+    :root{
+      --bg:#0b0c10;           /* near-black */
+      --panel:#111317;        /* deep graphite */
+      --muted:#a7aeb8;        /* muted grey */
+      --text:#e9edf2;         /* near-white */
+      --gold:#d4af37;         /* brand gold */
+      --gold-2:#b8962f;
+      --accent:#2a9d8f;       /* secondary accent if needed */
+      --danger:#ff5a5f;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif}
+    a{color:var(--gold);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:1220px;margin:0 auto;padding:24px}
+    header.hero{background:radial-gradient(60% 80% at 60% 20%, rgba(212,175,55,.16), transparent 60%),linear-gradient(180deg, rgba(212,175,55,.06), transparent 40%);border-bottom:1px solid #1b1e24}
+    .brand{display:flex;align-items:center;gap:14px}
+    .brand .logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold-2));box-shadow:0 0 0 2px rgba(212,175,55,.35), inset 0 0 28px rgba(0,0,0,.35)}
+    h1{font-weight:800;letter-spacing:.3px;margin:0}
+    .sub{color:var(--muted);margin-top:6px}
+    .toolbar{display:grid;grid-template-columns:1fr 220px 220px;gap:12px;margin-top:22px}
+    .search{display:flex;align-items:center;background:var(--panel);border:1px solid #1e2229;border-radius:14px;padding:10px 14px}
+    .search input{flex:1;background:transparent;border:0;outline:none;color:var(--text);font-size:15px}
+    select,button{background:var(--panel);color:var(--text);border:1px solid #1e2229;border-radius:12px;padding:10px 12px;font-size:14px}
+    button.primary{background:linear-gradient(180deg,var(--gold),var(--gold-2));color:#111317;border:0;font-weight:700}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+    @media (max-width:1024px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:720px){.toolbar{grid-template-columns:1fr;}.grid{grid-template-columns:1fr}}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.02), transparent 70%);border:1px solid #1e2229;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;position:relative}
+    .card h3{margin:0;font-size:18px;line-height:1.35}
+    .meta{font-size:12px;color:var(--muted)}
+    .tag{display:inline-block;padding:4px 10px;border-radius:999px;background:#141820;border:1px solid #222738;color:#cfd6df;font-size:11px;margin-right:6px}
+    .actions{display:flex;gap:8px;margin-top:6px}
+    .pill{padding:8px 10px;border-radius:10px;border:1px solid #20242b;background:#12161d;color:#dfe6ef;font-size:13px}
+    .pill:hover{border-color:#2a2f38}
+    .empty{opacity:.7;text-align:center;border:1px dashed #2a2f38;border-radius:16px;padding:32px}
+    .pagination{display:flex;gap:8px;align-items:center;justify-content:center;margin:22px 0}
+    .pagination button{min-width:40px}
+    footer{margin:40px 0 20px 0;border-top:1px solid #1b1e24;padding-top:18px;color:#b3bac4;font-size:13px}
+    .gdpr{display:flex;gap:12px;flex-wrap:wrap}
+    .badge{border:1px solid #27303a;border-radius:999px;padding:6px 10px;background:#10151b}
+    .notice{font-size:12px;color:#9aa3ad;margin-top:8px}
+    /* modal */
+    dialog{border:1px solid #28303a;background:#0f1319;color:var(--text);border-radius:16px;max-width:760px;width:96%;padding:0}
+    .modal-head{padding:16px 18px;border-bottom:1px solid #222939;display:flex;justify-content:space-between;align-items:center}
+    .modal-body{padding:18px}
+    .close{background:#131821;border:1px solid #22293a;color:#cfd6df}
+    code.inline{background:#141820;border:1px solid #1f2632;border-radius:6px;padding:1px 6px;font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Aivora AI UK — Research Hub</h1>
+          <div class="sub">Curated open‑access digests across oncology · genomics · medical AI — GDPR‑aligned and citation‑first.</div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <label class="search" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#96a0aa;margin-right:8px"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input id="q" placeholder="Search title / abstract / authors…" />
+        </label>
+        <select id="category">
+          <option value="all">All categories</option>
+          <option>Oncology</option>
+          <option>Genomics</option>
+          <option>AI/ML</option>
+          <option>Rare Diseases</option>
+          <option>Clinical</option>
+        </select>
+        <select id="year">
+          <option value="all">All years</option>
+        </select>
+      </div>
+    </div>
+  </header>  <main class="wrap" id="app">
+    <div id="cards" class="grid"></div>
+    <div id="empty" class="empty" style="display:none">No results. Try another search or clear filters.</div>
+    <div class="pagination" id="pager"></div><footer>
+  <div class="gdpr">
+    <span class="badge">GDPR‑aligned</span>
+    <span class="badge">Open‑Access Sources Only</span>
+    <span class="badge">Citations Included</span>
+  </div>
+  <div class="notice">
+    Summaries reference openly available research only. Each card links out to the authoritative source. Content provided for research & educational purposes; not medical advice. © 2025 Aivora AI LTD UK. All rights reserved.
+  </div>
+  <div class="notice" style="margin-top:10px">
+    Contact: <a href="mailto:aivoraailtduk@outlook.com">aivoraailtduk@outlook.com</a> · <a href="mailto:Aivoraai.ltd.uk.data.medical@gmail.com">Aivoraai.ltd.uk.data.medical@gmail.com</a> · <a href="https://x.com/AivoraA" target="_blank" rel="noopener">X/Twitter</a> · <a href="https://www.linkedin.com/in/zakaria-ahmed-170995295" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</footer>
+
+  </main>  <dialog id="modal">
+    <div class="modal-head">
+      <strong id="m-title">Title</strong>
+      <button class="close" id="m-close">Close</button>
+    </div>
+    <div class="modal-body" id="m-body"></div>
+  </dialog>  <script>
+  // ======== DATA (Put your 100+ items here) =========
+  // NOTE: Use only open-access sources and keep abstracts short.
+  // Fields: id, title, authors, year, category, abstract, source, url
+  const DATA = [
+    {
+      id: 1,
+      title: "Pan‑cancer landscape of tumour mutational processes (Open Access)",
+      authors: "Smith J. et al.",
+      year: 2024,
+      category: "Genomics",
+      abstract: "Large‑scale open dataset mapping mutational signatures across cancers; highlights DNA repair patterns and therapy links.",
+      source: "Nature Communications (OA)",
+      url: "https://www.nature.com/"
+    },
+    {
+      id: 2,
+      title: "AI‑assisted radiology in oncology: prospective validation (Open Access)",
+      authors: "Chen L. et al.",
+      year: 2023,
+      category: "AI/ML",
+      abstract: "Prospective trial evaluating deep models for lesion detection with explainability overlays and clinical endpoints.",
+      source: "PLOS Medicine",
+      url: "https://journals.plos.org/"
+    },
+    {
+      id: 3,
+      title: "NRG1/ERBB3 signalling in solid tumours: therapeutic updates (Open Access)",
+      authors: "Garcia P. et al.",
+      year: 2022,
+      category: "Oncology",
+      abstract: "Review of NRG1‑driven oncogenesis and ERBB3 targeting; compiles trial registries and outcomes.",
+      source: "Frontiers in Oncology",
+      url: "https://www.frontiersin.org/"
+    },
+    {
+      id: 4,
+      title: "MYC pathway activation and clinical outcomes in salivary cancers (Open Access)",
+      authors: "Lee A. et al.",
+      year: 2021,
+      category: "Oncology",
+      abstract: "Associations between MYC overexpression and adverse prognosis across minority salivary malignancies.",
+      source: "BMC Cancer",
+      url: "https://bmccancer.biomedcentral.com/"
+    },
+    {
+      id: 5,
+      title: "Federated learning for hospital EHRs: privacy‑preserving analytics (Open Access)",
+      authors: "Khan R. et al.",
+      year: 2024,
+      category: "AI/ML",
+      abstract: "Multi‑site federated models on de‑identified health records; reports utility–privacy trade‑offs and deployment lessons.",
+      source: "npj Digital Medicine",
+      url: "https://www.nature.com/npjdigitalmed/"
+    },
+    {
+      id: 6,
+      title: "Rare head‑and‑neck tumours: molecular alterations overview (Open Access)",
+      authors: "Omar H. et al.",
+      year: 2020,
+      category: "Rare Diseases",
+      abstract: "Survey of uncommon head‑and‑neck entities with actionable targets incl. FGFR and NTRK family.",
+      source: "Scientific Reports",
+      url: "https://www.nature.com/srep/"
+    },
+    {
+      id: 7,
+      title: "IL7R signalling abnormalities in ALL subtypes (Open Access)",
+      authors: "Patel S. et al.",
+      year: 2023,
+      category: "Genomics",
+      abstract: "Open review covering IL7R mutations and cytokine dysregulation in acute lymphoblastic leukaemia.",
+      source: "PMC / NIH",
+      url: "https://www.ncbi.nlm.nih.gov/pmc/"
+    },
+    {
+      id: 8,
+      title: "De‑identification benchmarks for clinical text (Open Access)",
+      authors: "Ahmed Z. et al.",
+      year: 2022,
+      category: "Clinical",
+      abstract: "Benchmarks of PII masking pipelines; precision/recall trade‑offs and error analysis on shared corpora.",
+      source: "Journal of Biomedical Informatics (OA)",
+      url: "https://www.sciencedirect.com/"
+    },
+    {
+      id: 9,
+      title: "Multilingual ASR for Arabic dialects: open corpora and baselines (Open Access)",
+      authors: "Hassan M. et al.",
+      year: 2024,
+      category: "AI/ML",
+      abstract: "Baseline WERs across dialectal Arabic with open corpora; includes phonetic notes and code.",
+      source: "arXiv",
+      url: "https://arxiv.org/"
+    },
+    {
+      id: 10,
+      title: "Precision oncology knowledge graphs (Open Access)",
+      authors: "Rossi F. et al.",
+      year: 2021,
+      category: "Genomics",
+      abstract: "Methodology to build drug–gene–disease graphs from open literature; evaluation on case studies.",
+      source: "Bioinformatics (OA)",
+      url: "https://academic.oup.com/bioinformatics"
+    }
+  ];
+
+  // ======== APP LOGIC =========
+  const PER_PAGE = 9;
+  let state = { q:"", category:"all", year:"all", page:1, filtered: DATA };
+
+  const $ = sel => document.querySelector(sel);
+  const $$ = sel => document.querySelectorAll(sel);
+  const cardsEl = $("#cards");
+  const emptyEl = $("#empty");
+  const pagerEl = $("#pager");
+
+  function uniqueYears(){
+    const years = Array.from(new Set(DATA.map(d=>d.year))).sort((a,b)=>b-a);
+    const ysel = $("#year");
+    years.forEach(y=>{ const o=document.createElement('option'); o.value=y; o.textContent=y; ysel.appendChild(o); });
+  }
+
+  function applyFilters(){
+    const q = state.q.trim().toLowerCase();
+    state.filtered = DATA.filter(d=>{
+      const okCat = state.category==='all' || d.category===state.category;
+      const okYear = state.year==='all' || String(d.year)===String(state.year);
+      const blob = (d.title+" "+d.abstract+" "+d.authors).toLowerCase();
+      const okQ = !q || blob.includes(q);
+      return okCat && okYear && okQ;
+    });
+    state.page = 1;
+    render();
+  }
+
+  function cardTpl(d){
+    return `
+      <article class="card" data-id="${d.id}">
+        <h3>${escapeHTML(d.title)}</h3>
+        <div class="meta">${escapeHTML(d.authors)} · <span class="tag">${escapeHTML(d.category)}</span> · <span>${d.year}</span></div>
+        <p style="margin:6px 0 2px 0;color:#cfd6df">${escapeHTML(d.abstract)}</p>
+        <div class="meta">Source: <a href="${d.url}" target="_blank" rel="noopener">${escapeHTML(d.source)}</a></div>
+        <div class="actions">
+          <button class="pill" onclick="openModal(${d.id})">Read more</button>
+          <a class="pill" href="${d.url}" target="_blank" rel="noopener">Open source</a>
+        </div>
+      </article>`;
+  }
+
+  function render(){
+    // pagination slice
+    const start = (state.page-1)*PER_PAGE;
+    const pageItems = state.filtered.slice(start, start+PER_PAGE);
+    if(pageItems.length===0){
+      cardsEl.innerHTML = "";
+      emptyEl.style.display = 'block';
+      pagerEl.innerHTML = "";
+      return;
+    }
+    emptyEl.style.display = 'none';
+    cardsEl.innerHTML = pageItems.map(cardTpl).join("");
+    // pager
+    const totalPages = Math.ceil(state.filtered.length/PER_PAGE) || 1;
+    let html = '';
+    html += `<button ${state.page===1?'disabled':''} onclick="goto(${state.page-1})">Prev</button>`;
+    html += `<span style="opacity:.8"> Page ${state.page} / ${totalPages} </span>`;
+    html += `<button ${state.page===totalPages?'disabled':''} onclick="goto(${state.page+1})">Next</button>`;
+    pagerEl.innerHTML = html;
+  }
+
+  function goto(p){ state.page = Math.max(1, p); render(); }
+
+  function escapeHTML(s){ return String(s).replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[m])); }
+
+  // Modal
+  function openModal(id){
+    const d = DATA.find(x=>x.id===id);
+    if(!d) return;
+    $("#m-title").textContent = d.title;
+    $("#m-body").innerHTML = `
+      <div class="meta" style="margin-bottom:8px">${escapeHTML(d.authors)} · ${d.year} · <span class="tag">${escapeHTML(d.category)}</span></div>
+      <p style="line-height:1.6;color:#dfe6ef">${escapeHTML(d.abstract)}</p>
+      <p class="meta">Source: <a href="${d.url}" target="_blank" rel="noopener">${escapeHTML(d.source)}</a></p>
+      <div style="margin-top:12px;font-size:12px;color:#9aa3ad">For research & educational purposes only. Not medical advice.</div>`;
+    document.getElementById('modal').showModal();
+  }
+  window.openModal = openModal;
+  document.getElementById('m-close').addEventListener('click',()=>document.getElementById('modal').close());
+
+  // Events
+  document.getElementById('q').addEventListener('input', (e)=>{ state.q=e.target.value; applyFilters(); });
+  document.getElementById('category').addEventListener('change', (e)=>{ state.category=e.target.value; applyFilters(); });
+  document.getElementById('year').addEventListener('change', (e)=>{ state.year=e.target.value; applyFilters(); });
+
+  // init
+  uniqueYears();
+  applyFilters();
+  </script></body>
+</html>
